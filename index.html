@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SKYE — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="noise"></div>
+
+  <div class="app" id="app">
+
+    <!-- Search Bar -->
+    <header class="header">
+      <div class="brand">SKYE</div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search city…" autocomplete="off" spellcheck="false"/>
+        <button class="search-btn" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="locate-btn" id="locateBtn" aria-label="Use my location" title="Use my location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8" opacity="0.3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Suggestions dropdown -->
+    <div class="suggestions" id="suggestions"></div>
+
+    <!-- Main content -->
+    <main class="main" id="main">
+
+      <!-- Landing state -->
+      <div class="landing" id="landing">
+        <div class="landing-icon">◎</div>
+        <p class="landing-text">Search a city or use your location<br/>to get the current weather</p>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading hidden" id="loading">
+        <div class="spinner"></div>
+        <p>Fetching weather…</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state hidden" id="errorState">
+        <div class="error-icon">⚡</div>
+        <p id="errorMsg">Something went wrong.</p>
+      </div>
+
+      <!-- Weather card -->
+      <div class="weather hidden" id="weather">
+
+        <!-- Hero -->
+        <div class="hero">
+          <div class="hero-left">
+            <div class="city-name" id="cityName">—</div>
+            <div class="country" id="country">—</div>
+            <div class="condition-label" id="conditionLabel">—</div>
+          </div>
+          <div class="hero-right">
+            <div class="temp-main" id="tempMain">—</div>
+            <div class="feels-like" id="feelsLike">Feels like —</div>
+          </div>
+        </div>
+
+        <!-- Weather icon row -->
+        <div class="weather-visual" id="weatherVisual">
+          <div class="big-icon" id="bigIcon"></div>
+          <div class="temp-range">
+            <span id="tempHigh">— ↑</span>
+            <span id="tempLow">— ↓</span>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💧</div>
+            <div class="stat-value" id="humidity">—</div>
+            <div class="stat-label">Humidity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌬️</div>
+            <div class="stat-value" id="windSpeed">—</div>
+            <div class="stat-label">Wind</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👁️</div>
+            <div class="stat-value" id="visibility">—</div>
+            <div class="stat-label">Visibility</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌡️</div>
+            <div class="stat-value" id="pressure">—</div>
+            <div class="stat-label">Pressure</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">☀️</div>
+            <div class="stat-value" id="uvIndex">—</div>
+            <div class="stat-label">UV Index</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌧️</div>
+            <div class="stat-value" id="precipitation">—</div>
+            <div class="stat-label">Rain</div>
+          </div>
+        </div>
+
+        <!-- Sunrise/Sunset -->
+        <div class="sun-bar">
+          <div class="sun-item">
+            <span class="sun-icon">🌅</span>
+            <span class="sun-label">Sunrise</span>
+            <span class="sun-val" id="sunrise">—</span>
+          </div>
+          <div class="sun-progress-wrap">
+            <div class="sun-track">
+              <div class="sun-fill" id="sunFill"></div>
+              <div class="sun-dot" id="sunDot"></div>
+            </div>
+          </div>
+          <div class="sun-item">
+            <span class="sun-icon">🌇</span>
+            <span class="sun-label">Sunset</span>
+            <span class="sun-val" id="sunset">—</span>
+          </div>
+        </div>
+
+        <!-- 7-day forecast -->
+        <div class="forecast-section">
+          <div class="section-title">7-DAY FORECAST</div>
+          <div class="forecast-row" id="forecastRow"></div>
+        </div>
+
+        <!-- Hourly -->
+        <div class="forecast-section">
+          <div class="section-title">HOURLY TODAY</div>
+          <div class="hourly-row" id="hourlyRow"></div>
+        </div>
+
+        <div class="attribution">Weather data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> · Geocoding by <a href="https://nominatim.org/" target="_blank">Nominatim</a></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/weather.js"></script>
+</body>
+</html>
